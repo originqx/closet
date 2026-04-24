@@ -1,0 +1,99 @@
+CREATE TABLE clothing_item (
+  id TEXT NOT NULL PRIMARY KEY,
+  name TEXT NOT NULL,
+  type TEXT NOT NULL,
+  season TEXT NOT NULL,
+  color TEXT NOT NULL,
+  styles TEXT NOT NULL,
+  created_at_millis INTEGER NOT NULL
+);
+
+CREATE TABLE outfit_recommendation (
+  id TEXT NOT NULL PRIMARY KEY,
+  season TEXT NOT NULL,
+  occasion TEXT NOT NULL,
+
+  top_id TEXT NOT NULL,
+  top_name TEXT NOT NULL,
+  top_type TEXT NOT NULL,
+  top_season TEXT NOT NULL,
+  top_color TEXT NOT NULL,
+  top_styles TEXT NOT NULL,
+
+  bottom_id TEXT NOT NULL,
+  bottom_name TEXT NOT NULL,
+  bottom_type TEXT NOT NULL,
+  bottom_season TEXT NOT NULL,
+  bottom_color TEXT NOT NULL,
+  bottom_styles TEXT NOT NULL,
+
+  shoes_id TEXT NOT NULL,
+  shoes_name TEXT NOT NULL,
+  shoes_type TEXT NOT NULL,
+  shoes_season TEXT NOT NULL,
+  shoes_color TEXT NOT NULL,
+  shoes_styles TEXT NOT NULL,
+
+  score INTEGER NOT NULL,
+  reason TEXT NOT NULL,
+  created_at_millis INTEGER NOT NULL,
+  favorite INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE outfit_feedback (
+  id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+  outfit_id TEXT NOT NULL,
+  feedback_type TEXT NOT NULL,
+  timestamp_millis INTEGER NOT NULL
+);
+
+upsertClothing:
+INSERT OR REPLACE INTO clothing_item(
+  id, name, type, season, color, styles, created_at_millis
+)
+VALUES (?, ?, ?, ?, ?, ?, ?);
+
+selectAllClothing:
+SELECT * FROM clothing_item
+ORDER BY created_at_millis DESC;
+
+deleteClothingByIds:
+DELETE FROM clothing_item
+WHERE id IN ?;
+
+upsertOutfit:
+INSERT OR REPLACE INTO outfit_recommendation(
+  id, season, occasion,
+  top_id, top_name, top_type, top_season, top_color, top_styles,
+  bottom_id, bottom_name, bottom_type, bottom_season, bottom_color, bottom_styles,
+  shoes_id, shoes_name, shoes_type, shoes_season, shoes_color, shoes_styles,
+  score, reason, created_at_millis, favorite
+)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+selectOutfitHistory:
+SELECT * FROM outfit_recommendation
+ORDER BY created_at_millis DESC
+LIMIT ?;
+
+updateOutfitFavorite:
+UPDATE outfit_recommendation
+SET favorite = ?
+WHERE id = ?;
+
+selectFavoriteOutfits:
+SELECT * FROM outfit_recommendation
+WHERE favorite = 1
+ORDER BY created_at_millis DESC;
+
+insertFeedback:
+INSERT INTO outfit_feedback(outfit_id, feedback_type, timestamp_millis)
+VALUES (?, ?, ?);
+
+pruneOutfitHistory:
+DELETE FROM outfit_recommendation
+WHERE id NOT IN (
+  SELECT id FROM outfit_recommendation
+  ORDER BY created_at_millis DESC
+  LIMIT ?
+);

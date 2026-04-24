@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CADisableMinimumFrameDurationOnPhone</key>
+	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>用于拍摄衣物照片并添加到衣橱</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>用于定位当前城市并实时获取天气信息</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>用于从相册选择衣物照片并添加到衣橱</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>用于保存拍摄后的衣物照片到应用临时目录</string>
+</dict>
+</plist>
